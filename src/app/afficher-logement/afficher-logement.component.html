@@ -1,0 +1,31 @@
+<div class="card logement-card mb-4 shadow-sm">
+  <!-- Image principale -->
+  <img *ngIf="logement.photo && logement.photo.length > 0" 
+       [src]="'https://picsum.photos/id/' + logement.photo[0] + '/400/250'" 
+       class="card-img-top" 
+       alt="Photo du logement">
+
+  <div class="card-body">
+    <h5 class="card-title">{{ logement.titre || 'Titre du logement' }}</h5>
+    <p class="card-text">
+      <strong>Adresse:</strong> {{ logement.adresse || 'Non renseignée' }}<br>
+      <strong>Horizon:</strong> {{ logement.horizon || 'N/A' }}<br>
+      <strong>Description:</strong> {{ logement.description || 'Aucune description' }}
+    </p>
+
+    <p class="card-text">
+      <strong>Montant à financer:</strong> {{ logement.montantFinancer || 0 | currency }}<br>
+      <strong>Montant déjà financé:</strong> {{ logement.montantDejaFinancer || 0 | currency }}<br>
+      <strong>Renta nette fixe:</strong> {{ logement.rentaNetFixe || 0 }}%
+    </p>
+
+    <!-- Galerie de photos -->
+    <div *ngIf="logement.photo && logement.photo.length > 1" class="d-flex gap-2 mt-2">
+      <img *ngFor="let p of logement.photo.slice(1)" 
+           [src]="'https://picsum.photos/id/' + p + '/80/60'" 
+           class="img-thumbnail" alt="Photo secondaire">
+    </div>
+
+    <button class="btn btn-primary mt-3">Voir le logement</button>
+  </div>
+</div>

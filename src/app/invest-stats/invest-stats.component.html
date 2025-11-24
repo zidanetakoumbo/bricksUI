@@ -1,0 +1,6 @@
+<div class="chart-container m-5">
+  <div class="bar" *ngFor="let val of values; let i = index" [style.height.%]="(val / maxValue) * 100">
+    <span class="bar-label">{{ labels[i] }}</span>
+    <span class="bar-value">{{ val }}</span>
+  </div>
+</div>

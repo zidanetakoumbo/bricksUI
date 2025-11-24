@@ -1,0 +1,16 @@
+.logement-card {
+  max-width: 400px;
+  margin: auto;
+}
+
+.logement-card img.card-img-top {
+  height: 250px;
+  object-fit: cover;
+}
+
+.logement-card .img-thumbnail {
+  height: 60px;
+  width: 80px;
+  object-fit: cover;
+  cursor: pointer;
+}
